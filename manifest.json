@@ -1,23 +1,14 @@
 {
   "name": "مكتبة اليسر 3M",
   "short_name": "مكتبة اليسر",
-  "description": "كتب خارجية، أدوات مدرسية ومكتبية، تصوير وطباعة - العمار الكبرى",
   "start_url": "/alyusr-store/",
   "scope": "/alyusr-store/",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#1e3a8a",
-  "dir": "rtl",
-  "lang": "ar",
   "icons": [
     {
-      "src": "assets/logo.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "assets/logo.png",
+      "src": "https://flaticon.com",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
