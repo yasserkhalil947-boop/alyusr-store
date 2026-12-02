@@ -1,11 +1,12 @@
-self.addEventListener('install', (e) => {
-  self.skipWaiting();
-});
-
-self.addEventListener('activate', (e) => {
-  e.waitUntil(clients.claim());
-});
-
-self.addEventListener('fetch', (e) => {
-  e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
-});
+const CACHE_NAME = 'alyusr-store-v2';
+const ASSETS = [
+  './',
+  './index.html',
+  './books.html',
+  './stationery.html',
+  './gifts-toys.html',
+  './printing.html',
+  './style.css',
+  './app.js',
+  './manifest.json'
+];
