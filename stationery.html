@@ -31,7 +31,7 @@
 <div><button class="tb" onclick="openM('trk')">📦 تتبع طلبك</button><button class="tb" onclick="installPWA()">📲 تثبيت التطبيق</button><button class="tb adm-link" onclick="openM('adm')">⚙️ لوحة التحكم</button></div></div>
 <div class="tk"><div id="tick"></div></div>
 <header>
-<a href="#" onclick="go('all');return false" aria-label="مكتبة اليسر"><img class="logo" width="149" height="54" src="assets/logo.png" onerror="this.onerror=null;this.src=document.querySelector('link[rel=icon]').href" alt="شعار مكتبة اليسر 3M"></a>
+<a href="#" onclick="go('all');return false" aria-label="مكتبة اليسر"><img class="logo" width="149" height="56" src="assets/logo.png" onerror="this.onerror=null;this.src=document.querySelector('link[rel=icon]').href" alt="شعار مكتبة اليسر 3M"></a>
 <div class="sa"><button class="vb" id="vb" onclick="voice()" aria-label="بحث صوتي">🎤</button>
 <input id="q" placeholder="ابحث عن كتاب، كشكول، أو أداة مدرسية..." oninput="onSearch()" onfocus="onSearch()" autocomplete="off"><div class="dd" id="dd"></div></div>
 <div class="hb"><button class="pill" id="wb" onclick="toggleWish()">❤️ المفضلة<span class="bdg" id="wc">0</span></button>
@@ -46,10 +46,11 @@
 <button class="hn p" onclick="hsGo(1)" aria-label="السابق">›</button><button class="hn n" onclick="hsGo(-1)" aria-label="التالي">‹</button>
 <div class="hd" id="hd"><i class="on"></i><i></i></div>
 </section>
+<div class="pgtop"><div class="pghd"><h1>✏️ <em>الأدوات المدرسية والمكتبية</em></h1><p>اختر النوع أو الماركة</p></div>
+</div>
 <div class="trust" role="list"><div role="listitem" aria-label="كتب أصلية 100% أحدث طبعة"><span>📚</span><p><b>كتب أصلية 100%</b> <small>أحدث طبعة</small></p></div><div role="listitem" aria-label="توصيل سريع للعمار الكبرى"><span>🚚</span><p><b>توصيل سريع</b> <small>للعمار الكبرى</small></p></div><div role="listitem" aria-label="تصوير وطباعة وتغليف فوري جاهز في دقائق"><span>🖨️</span><p><b>تصوير وطباعة وتغليف</b> <small>فوري جاهز في دقائق</small></p></div><div role="listitem" aria-label="دفع مرن عند الاستلام"><span>💳</span><p><b>دفع مرن</b> <small>عند الاستلام</small></p></div></div>
 <section class="cg" id="catgrid" aria-label="الأقسام"></section>
-<main><div class="pghd"><h1>✏️ <em>الأدوات المدرسية والمكتبية</em></h1><p>اختر النوع أو الماركة</p></div>
-<div id="shelves"></div>
+<main><div id="shelves"></div>
 <div id="tiles"></div>
 <div id="subs"></div>
 <div class="fb"><h2 id="ttl">عروض وتخفيضات مكتبة اليسر</h2>
@@ -159,7 +160,7 @@
 <div style="overflow:auto"><table><thead><tr><th>الصورة</th><th>الترتيب</th><th>عند الضغط</th><th>الحالة</th><th></th></tr></thead><tbody id="bnb"></tbody></table></div></div>
 </div></div></div>
 <div class="ov" id="fdm" onclick="if(event.target===this)closeM('fdm')"><div class="md" style="max-width:560px"><button class="x" onclick="closeM('fdm')" aria-label="إغلاق">✕</button><h2>✏️ تعديل القسم والصور</h2><small id="fdp" style="color:var(--m)"></small><label style="display:block;margin-top:10px;font-weight:700">اسم القسم</label><input id="fdn" class="fi"><div style="background:#fff;border:1.5px dashed var(--l);border-radius:12px;padding:10px;margin:12px 0"><b style="font-size:13px">🖼️ صور القسم (حتى 3 صور — تتبدل تلقائيًا)</b><div class="thumbs" id="fdt"></div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><label class="btn blue sm" style="cursor:pointer">📁 رفع صور<input type="file" accept="image/*" multiple hidden onchange="fdPick(event)"></label><input id="fdu" class="fi" style="flex:1;min-width:170px" placeholder="أو الصق رابط صورة (URL)"><button class="btn gray sm" onclick="fdUrl()">➕ إضافة الرابط</button></div></div><div style="display:flex;gap:8px"><button class="btn grn" onclick="fdSave()">💾 حفظ في Firebase</button><button class="btn gray sm" onclick="closeM('fdm')">إلغاء</button></div></div></div>
-<nav class="bn" id="bn" aria-label="تنقل سريع"><a href="index.html">🏠<span>الرئيسية</span></a><a href="books.html">📚<span>الكتب</span></a><a href="stationery.html" class="on">✏️<span>الأدوات المدرسية والمكتبية</span></a><a href="gifts-toys.html">🎁<span>الألعاب والهدايا</span></a><a href="printing.html">🖨️<span>الطباعة</span></a><i id="bc" style="display:none">0</i></nav>
+<nav class="bn" id="bn" aria-label="تنقل سريع"><a href="index.html">🏠<span>الرئيسية</span></a><a href="books.html">📚<span>الكتب</span></a><a href="stationery.html" class="on">✏️<span>الأدوات</span></a><a href="gifts-toys.html">🎁<span>الألعاب</span></a><a href="printing.html">🖨️<span>الطباعة</span></a><a href="#" onclick="openM('trk');return false" aria-label="تتبع طلباتي">📦<span>طلباتي</span></a><i id="bc" style="display:none">0</i></nav>
 <div id="inb" role="dialog" aria-label="تثبيت التطبيق"><span>📲</span><p><b>ثبّت تطبيق مكتبة اليسر 3M</b><small>تسوّق أسرع من شاشتك الرئيسية بضغطة واحدة</small></p><button class="btn red sm" onclick="installPWA();inbClose()">تثبيت</button><button class="x2" onclick="inbClose()" aria-label="إغلاق">✕</button></div><div id="fab"></div>
 <button class="up" id="up" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="للأعلى">↑</button>
 <a class="fw" href="https://wa.me/201119239452" target="_blank" rel="noopener" aria-label="تواصل واتساب">💬</a>
