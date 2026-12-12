@@ -1,4 +1,4 @@
- const CACHE='alyusr-store-v99'
+ const CACHE='alyusr-v100';
 const CORE=["./", "./index.html", "./books.html", "./stationery.html", "./gifts-toys.html", "./printing.html", "./style.css", "./app.js", "./manifest.json", "./assets/logo.png", "./assets/logo-192.png", "./assets/logo-512.png"];/* الأساسي فقط؛ الصور (البانرات والأغلفة) تُخزَّن تلقائياً عند أول عرض */
 /* تخزين مرن: كل ملف على حدة، ولا تفشل العملية كلها لو نقص ملف */
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>Promise.allSettled(CORE.map(u=>fetch(u,{cache:'reload'}).then(r=>{if(r&&r.ok)return c.put(u,r)}).catch(()=>{})))))});
