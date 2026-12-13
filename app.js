@@ -445,9 +445,11 @@ function installPWA(){dp?(dp.prompt(),dp=null):toast('من قائمة المتص
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelectorAll('.ov.on').forEach(o=>o.classList.remove('on'));closeCart()}});
 ;
 /* Admin: flexible "add section / brand" helper. Reuses the store's own addSubTab / upsert / guard. */
-var QA_LOCK=['books','languages','azhar'];
+var QA_LOCK=[];
 var QA_BR=['العطار','بركة','الأقصى'];
-var QA_PLAN=[
+/* اللغات والتجريبي: مراحله وصفوفه تُؤخذ مباشرة من DC، ويُنشأ القسم كاملاً (id:'languages') إن لم يكن موجوداً في Firestore */
+function QA_LANG_SUBS(){var d=DC.find(function(x){return x.id==='languages'})||{sub:[],grades:{}};return d.sub.map(function(s){return{name:s,kw:s,brands:(d.grades||{})[s]||[]}})}
+var QA_PLAN=[{ids:['languages'],names:['اللغات والتجريبي','اللغات','لغات'],create:true,subs:QA_LANG_SUBS()},
  {ids:['school-tools'],names:['الأدوات المدرسية'],subs:[
   {name:'قسم الأقلام',kw:'قلام',brands:['قسم روتو','قسم بريما','ماركات أخرى']},
   {name:'الأدوات الهندسية',kw:'هندس'},{name:'الشنط والمقالم',kw:'شنط'}]},
@@ -478,11 +480,12 @@ async function qaSave(){var n=el('qaName').value.trim(),br=el('qaKind').value===
  el('sn').value=n;el('si').value=el('qaUrl').value.trim();await addSubTab();
  if(el('sn').value===''){closeM('qaM');el('qaName').value='';el('qaUrl').value='';sI='';qaPv()}}
 function qaBuild(){var out=[];QA_PLAN.forEach(function(P){var c=cats.find(function(x){return P.ids.indexOf(x.id)>-1})||cats.find(function(x){return P.names.some(function(n){return qn(x.name)===qn(n)})});
- if(!c||QA_LOCK.indexOf(c.id)>-1)return;var sub=(c.sub||[]).slice(),gr=JSON.parse(JSON.stringify(c.grades||{})),lines=[];
+ var isNew=false;if(!c&&P.create){var d0=DC.find(function(x){return x.id===P.ids[0]});if(d0){c=Object.assign({},d0,{sub:[],grades:{},order:Math.max.apply(null,[0].concat(cats.map(function(x){return +x.order||0})))+1});isNew=true}}
+ if(!c||QA_LOCK.indexOf(c.id)>-1)return;var sub=(c.sub||[]).slice(),gr=JSON.parse(JSON.stringify(c.grades||{})),lines=isNew?['قسم رئيسي جديد: '+c.name]:[];
  P.subs.forEach(function(S){var cur=sub.find(function(x){return qn(x)===qn(S.name)})||sub.find(function(x){return qn(x).indexOf(qn(S.kw))>-1});
   if(!cur){sub.push(S.name);cur=S.name;lines.push('قسم فرعي جديد: '+S.name)}
   (S.brands||[]).forEach(function(b){var g=gr[cur]||[];if(!g.some(function(x){return qb(x)===qb(b)})){gr[cur]=g.concat([b]);lines.push(cur+' ‹ '+b)}})});
- if(lines.length)out.push({c:c,doc:Object.assign({},c,{sub:sub,grades:gr}),lines:lines})});return out}
+ if(lines.length)out.push({c:c,doc:Object.assign({},c,{sub:sub,grades:gr}),lines:lines,isNew:isNew})});return out}
 function qaPreview(){var p=qaBuild(),box=el('qaPlan');
  if(!p.length){box.innerHTML='<div class="svb">✅ الهيكل مكتمل — لا توجد عناصر ناقصة</div>';el('qaApply').style.display='none';return}
  box.innerHTML=p.map(function(x){return '<b>'+esc(x.c.name)+'</b><ul style="margin:4px 18px 10px">'+x.lines.map(function(l){return '<li>'+esc(l)+'</li>'}).join('')+'</ul>'}).join('');el('qaApply').style.display=''}
