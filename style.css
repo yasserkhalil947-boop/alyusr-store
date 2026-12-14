@@ -378,5 +378,5 @@ body.books .card .im,body:not(.books) .card .im,.card .im{aspect-ratio:1/1!impor
 
 /* ===== v8: أيقونة الفيديو 🎬 على بطاقة الصنف ===== */
 .card .im{position:relative}
-.vid{position:absolute;bottom:8px;left:8px;z-index:3;background:rgba(15,23,42,.88);color:#fff;border-radius:999px;padding:4px 10px;font-size:14px;line-height:1.3;text-decoration:none;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.vid{position:absolute;bottom:8px;left:8px;z-index:3;background:rgba(15,23,42,.88);color:#fff;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800;line-height:1.3;text-decoration:none;box-shadow:0 4px 10px rgba(0,0,0,.25)}
 .vid:hover{background:var(--b)}
